@@ -6,6 +6,9 @@ void onInit(CMap@ this) {
     RespawnAll(SpawnPos);
 }
 
-void onTick(CRules@ this) {
-    CBlob@ arrow = server_CreateBlob("arrow", 0, Vec2f(XORRandom(400) * 1.0f, 10));
+void onTick(CRules@ this) { 
+    int x = XORRandom(getMap().tilemapwidth * 8);
+    int y = XORRandom(getMap().tilemapheight * 8);    
+
+    server_CreateBlob("arrow", 100, Vec2f(x, y));
 }

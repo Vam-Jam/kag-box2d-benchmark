@@ -2,6 +2,7 @@
 
 void onInit(CRules@ this) {
     this.addCommandID("LoadMap");
+    this.addCommandID("LoadMapClient");
     this.addCommandID("SubStep");
 }
 
@@ -11,12 +12,20 @@ void onCommand(CRules@ this, u8 cmd, CBitStream @params) {
 		if (!params.saferead_string(nextMap)) return;
 
         LoadMapWrapper(nextMap);
+
+        CBitStream bit;
+        bit.write_string(nextMap);
+        this.SendCommand(this.getCommandID("LoadMapClient"), bit);
     }
     else if (cmd == this.getCommandID("SubStep")) {
         u8 substep;
         if (!params.saferead_u8(substep)) return;
 
         getMap().set_u8("BOX2D_SUBSTEP", substep);
+    } else if (cmd == this.getCommandID("LoadMapClient") && !isServer() && isClient()) {
+        string name = params.read_string();
+
+        LoadMapWrapper(name);
     }
 }
 
@@ -45,6 +54,12 @@ void onRender(CRules@ this) {
     AddMap("Jump Spam", "jump_spam");
     AddMap("Wall Slide", "wall_check");
     AddMap("Arrow Spam", "arrow_spam");
+    AddMap("New binds", "func_tests");
+
+    ImGui::Separator();
+    ImGui::TextColored(SColor(255, 243, 48, 48),"Debugging :skull:");
+    ImGui::Separator();
+    AddMap("shields", "shields");
 
     ImGui::End();
 
@@ -82,6 +97,27 @@ void onRender(CRules@ this) {
 
         this.SendCommand(this.getCommandID("SubStep"), bit);
     }
+
+    float limit = ImGui::SliderFloat("Box2d Boost", getMap().get_f32("BOX2D_BOOST"), -100, 100);
+
+    if (limit != getMap().get_f32("BOX2D_BOOST")) {
+        getMap().set_f32("BOX2D_BOOST", limit);
+
+        // CBitStream bit;
+        // bit.write_u8(newLimit);
+
+        // this.SendCommand(this.getCommandID("SubStep"), bit);
+    }
+
+    if (ImGui::Button("test")) {
+        CBlob@ blob = server_CreateBlob("hi", 0, Vec2f_zero);
+        if (blob is null) {
+            print("blob is null");
+        } else {
+            print("blob name is : " + blob.getName());
+        }
+    }
+
 
     ImGui::Separator();
     ImGui::TextColored(SColor(255, 255, 120, 120), "Explosion Settings");

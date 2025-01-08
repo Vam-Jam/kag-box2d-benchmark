@@ -11,6 +11,6 @@ void onTick(CBlob@ this) {
         float radius = getRules().get_f32("explosion_radius");
         float falloff = getRules().get_f32("explosion_falloff");
         float strength = getRules().get_f32("explosion_strength");
-        getMap().Explode(pos, radius, falloff, strength);
+        // getMap().Explode(pos, radius, falloff, strength);
     }
 }

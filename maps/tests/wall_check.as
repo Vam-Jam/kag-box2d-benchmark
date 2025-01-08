@@ -15,12 +15,10 @@ void onInit(CMap@ this) {
 
 void SpawnSlidingBlob(string &in name, int team, Vec2f &in pos) 
 {
-    CBlob@ blob = server_CreateBlob(name, team, pos);
-    blob.AddScript("jump_slide.as");
+    SpawnBlobWithScript(name, team, pos, {"jump_slide.as"});
 }
 
 void SpawnJumpingBlob(string &in name, int team, Vec2f &in pos) 
 {
-    CBlob@ blob = server_CreateBlob(name, team, pos);
-    blob.AddScript("jump_jump_jump.as");
+    SpawnBlobWithScript(name, team, pos, {"jump_jump_jump.as"});
 }

@@ -5,4 +5,5 @@ void onInit(CBlob@ this) {
 
 void onTick(CBlob@ this) {
     this.setKeyPressed(key_up, true);
+
 }
