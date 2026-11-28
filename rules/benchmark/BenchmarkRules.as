@@ -79,56 +79,6 @@ void onRender(CRules@ this) {
     ImGui::Text("Mouse Pos: " + pos.x + "," + pos.y);
 
     ImGui::End();
-
-    if (!ImGui::Begin("Test Menu")) {
-        ImGui::End();
-        return;
-    }
-
-    ImGui::TextColored(SColor(255, 50, 100, 255), "Settings");
-    ImGui::Separator();
-    
-    int newLimit = ImGui::SliderInt("Box2d SubStep", getMap().get_u8("BOX2D_SUBSTEP"), 0, 32);
-
-    if (newLimit != getMap().get_u8("BOX2D_SUBSTEP")) {
-        getMap().set_u8("BOX2D_SUBSTEP", newLimit);
-
-        CBitStream bit;
-        bit.write_u8(newLimit);
-
-        this.SendCommand(this.getCommandID("SubStep"), bit);
-    }
-
-    float limit = ImGui::SliderFloat("Box2d Boost", getMap().get_f32("BOX2D_BOOST"), -100, 100);
-
-    if (limit != getMap().get_f32("BOX2D_BOOST")) {
-        getMap().set_f32("BOX2D_BOOST", limit);
-
-        // CBitStream bit;
-        // bit.write_u8(newLimit);
-
-        // this.SendCommand(this.getCommandID("SubStep"), bit);
-    }
-
-    if (ImGui::Button("test")) {
-        CBlob@ blob = server_CreateBlob("hi", 0, Vec2f_zero);
-        if (blob is null) {
-            print("blob is null");
-        } else {
-            print("blob name is : " + blob.getName());
-        }
-    }
-
-
-    ImGui::Separator();
-    ImGui::TextColored(SColor(255, 255, 120, 120), "Explosion Settings");
-    ImGui::Separator();
-    // Local host only for now
-    this.set_f32("explosion_radius", ImGui::SliderFloat("Radius", this.get_f32("explosion_radius"), 0.0f, 100.0f));
-    this.set_f32("explosion_falloff", ImGui::SliderFloat("Falloff", this.get_f32("explosion_falloff"), 0.0f, 100.0f));
-    this.set_f32("explosion_strength", ImGui::SliderFloat("Strength", this.get_f32("explosion_strength"), -100.0f, 100.0f));
-
-    ImGui::End();
 }
 
 
