@@ -51,6 +51,7 @@ void onRender(CRules@ this) {
     ImGui::Separator();
     AddMap("Basic", "basic");
     AddMap("Water Test", "water_test");
+    AddMap("Water Opt", "water-opt");
     AddMap("Jump Spam", "jump_spam");
     AddMap("Wall Slide", "wall_check");
     AddMap("Arrow Spam", "arrow_spam");
